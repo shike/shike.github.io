@@ -251,16 +251,24 @@ class StructureTests(unittest.TestCase):
         )
 
     def test_training_leads_and_delivery_backs_it_up(self):
-        """培训为主、交付为辅：培训紧随关于，交付板块紧随著作。"""
+        """培训为主、交付为辅：培训是第一个内容板块，课堂现场紧随，
+        交付板块紧随著作（背书位），关于在其后，联系收尾。"""
         ids = [el["attrs"]["id"] for el in self.sections]
         self.assertIn("training", ids, "the training section is missing")
         self.assertEqual(
-            ids.index("training"), ids.index("about") + 1,
-            "training must sit directly after about",
+            ids.index("training"), ids.index("hero") + 1,
+            "training must be the first content section after the hero",
+        )
+        self.assertEqual(
+            ids.index("photos"), ids.index("training") + 1,
+            "the in-class photo section must sit directly after training",
         )
         self.assertEqual(
             ids.index("work"), ids.index("books") + 1,
             "the delivery section must sit directly after books",
+        )
+        self.assertEqual(
+            ids[-1], "contact", "the contact section must close the page"
         )
 
 

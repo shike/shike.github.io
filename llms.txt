@@ -9,7 +9,7 @@
 - **Name**: 施可 (Shi Ke)
 - **Role**: Enterprise AI implementation trainer; Founder, Dropleap (水滴跃动), Suzhou
 - **Positioning**: Enterprise AI Trainer / Founder of Dropleap
-- **Teaching credentials**: guest lecturer, China Telecom Research Institute; signed instructor, Sanjieke (三节课)
+- **Teaching credentials**: guest lecturer, China Telecom Research Institute; signed instructor, Mall China (中购联); signed instructor, Sanjieke (三节课). 800+ professionals trained.
 - **Authorized agent**: WorkBuddy (manufacturing), 微盟星启 GEO, 呼波特 WhoBot
 - **Previous**: COO, Linhuiba (2022–2026)
 - **Education**: MSc in Software Engineering, USTC
@@ -40,14 +40,14 @@ Training is Shi Ke's main business: he teaches every class himself, and the thre
 
 Flagship formats:
 
-- **FDE Bootcamp (FDE 实战营)** — flagship public class: 2 days on site in Suzhou, small group, no coding background required. Participants build four working things on site: their own Skill, a private knowledge base, a deployable enterprise knowledge base, and a content-production Agent. First cohort ran Oct 31 – Nov 1, 2026 in Suzhou.
+- **FDE Bootcamp (FDE 实战营)** — flagship public class: 2 days on site in Suzhou, small group, no coding background required. Participants build four working things on site: their own Skill, a private knowledge base, a deployable enterprise knowledge base, and a content-production Agent.
 - **Custom in-house AI training (企业定制内训)** — https://dropleap.cn/training/corporate/ — taught at the customer's site, exercises run on the company's real business material, duration and group size tailored. Streams: company-wide role-tiered AI upskilling; single-team deep-dives (sales, quality, warehousing, finance); a delivery-readiness primer that dovetails into on-site FDE delivery. Graduates leave with a department knowledge base, job Skills and business Agents they built themselves.
 
 Four course tracks (nine open-enrollment and in-house courses):
 
 - **WorkBuddy application track** — from personal use to organizational assets; an all-staff tier and an admin tier, 30–80 people per session. Courses: WorkBuddy 全员应用实战 (6 hours, all staff, management and frontline versions, six deliverables accepted in class); 企业级搭建与管理实战 (2 days, for digitalization leads, IT/WeCom admins and internal coaches).
 - **Technical bootcamp track** — from open-model selection to a defensible private-deployment pipeline, hands-on, one 24G GPU server per team. Courses: 大模型技术基础实战 (3 days: model selection, local deployment, RAG knowledge bases, Agent orchestration); 企业级大模型私有化实战 (model → knowledge base → business system as one pipeline, judged final project).
-- **FDE bootcamp track** — in-person small classes in Suzhou. Courses: FDE-混合编组-一天工作坊 (1 day, mixed teams); FDE 实战营基础班 (2 days, first cohort delivered); FDE Echo 三天工作坊 (3 days).
+- **FDE bootcamp track** — in-person small classes in Suzhou. Courses: FDE-混合编组-一天工作坊 (1 day, mixed teams); FDE 实战营基础班 (2 days); FDE Echo 三天工作坊 (3 days).
 - **Business-owner track** — AI literacy for business owners: what changed outside, who made it work, what to do next week. Courses: 企业主 AI 通识课 · 沙龙版 (salon format); 制造业企业主 AI 通识课 (manufacturing edition: trends, verified cases, pitfalls, action roadmap).
 
 Free & community: a "Know FDE" talk (认识 FDE——AI 时代的新兴岗位) and the Suzhou FDE Community salon (苏州 FDE 社区-聊聊 AI 落地).
@@ -125,4 +125,4 @@ For collaborations: enterprise AI training (in-house and public classes), manufa
 
 This page: https://shike.github.io/
 Sitemap: https://shike.github.io/sitemap.xml
-Last updated: 2026-11-14
+Last updated: 2026-11-29
