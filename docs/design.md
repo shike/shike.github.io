@@ -33,16 +33,16 @@
 
 ## 3. 设计系统
 
-**排印**：宋体 Black 承担 display（h1 56px、h2 42px、板块题眉小字距标签），正文系统黑体 16px/1.9。宋体栈 `--font-serif`："Songti SC" → "Noto Serif SC" → "SimSun" → Georgia，零 webfont（中文系统黑体无真实 900 字重，宋体有真实 Black）。容器 1200px，gutter 40px（移动 22px）；section 上下 96px（移动 60px）。
+**排印**：宋体 Black 承担 display（h1 48px、h2 42px、板块题眉小字距标签），正文系统黑体 16px/1.9。宋体栈 `--font-serif`："Songti SC" → "Noto Serif SC" → "Noto Serif CJK SC" → "STSong" → "STZhongsong" → "SimSun" → Georgia，零 webfont（中文系统黑体无真实 900 字重，宋体有真实 Black）。容器 1200px，gutter 40px（移动 22px）；section 上下 96px（移动 60px）。
 
 | 角色 | token | 用途 |
 |---|---|---|
 | 点缀蓝 | `--blue` / `--blue-strong` | 色块、focus 环；hover 加深 |
 | 文字蓝 | `--blue-text` | 链接、按钮深色填充之外的强调、数字（`stat-num`/KPI/年份），白底 7.11 / 纸底 6.41 |
-| 装饰蓝 | `--blue-soft` / `--blue-line` / `--blue-light` | 标签底、强调细线、深底高亮 |
+| 装饰蓝 | `--blue-soft` / `--blue-line` | 标签底、强调细线 |
 | 文字四级 | `--ink` / `--body` / `--mut` / `--faint` | 标题 → 正文 → 次要 → 最弱，双背景 AA 由 `DesignSystemTests` 实算强制 |
 | 底与线 | `--soft`（纸底）/ `--card` / `--line` / `--line-soft` / `--dark` | 全站底、卡片微提亮、实线、虚线、深色按钮 |
-| 圆角阴影 | `--r` 3px / `--r-l` 6px；`--sh-1..3` | 编辑风小圆角；阴影只在浮层出现 |
+| 圆角阴影 | `--r` 3px / `--r-l` 6px；`--sh-3` | 编辑风小圆角；阴影只在浮层出现 |
 
 - `--blue` 禁止作为文字色（`test_brand_blue_is_never_used_for_text`）；正文流内链接为蓝色+下划线双重区分。
 - 组件母题：细实线分段、虚线行分隔、衬线大数字（数字带/KPI/履历年份）、灰度 logo 墙、深色墨水按钮（`btn-primary`/`btn-white`，全站唯一实心深色）。交互保持最小：无轮播、视差、进场动画或第三方组件库。
@@ -72,7 +72,6 @@
 - 所有图片本地存储，不热链；声明 `width`/`height` 与磁盘实际一致（`test_asset_dimensions_match_their_declarations`）、`decoding="async"`、首屏外 `loading="lazy"`（`test_images_declare_dimensions_and_loading`；`assets/hero/` 前缀豁免 lazy）。
 - 图片只做格式兼容、体积优化与**构图裁切**（如裁除第三方品牌竖幅）；单文件目标 <500KB。
 - 社交预览再生成：改 `og-cover.svg` 后用无头 Chrome 截图渲染、`sips` 转 JPEG（流程见 README Notes）。
-- 注意：`assets/books/` 的封面文件扩展名与真实字节格式可能不一致（存在 PNG 文件名、JPEG 字节的文件）；重新导出时须核对真实字节格式再定扩展名。
 
 ### 5.2 品牌素材红线
 

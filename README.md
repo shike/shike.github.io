@@ -6,36 +6,36 @@ Personal homepage. Static HTML/CSS/JS, deployed on GitHub Pages.
 
 ## Stack
 
-- Pure HTML / CSS / Vanilla JS — zero dependencies, no build step
+- Pure HTML / CSS / Vanilla JS — zero dependencies, no build step, no webfonts
 - Bilingual (zh-CN / en) — `data-en` attribute pattern + `localStorage` persistence
 - Active section highlight via `IntersectionObserver`
 - Accessible: skip link, focus styles, `prefers-reduced-motion`, ARIA on mobile nav.
-  All text colours pass WCAG AA (≥4.5:1) against both the white and the tinted
-  section background — `tests/test_homepage_content.py` computes the ratios and
-  fails the suite if any token regresses.
+  All text colours pass WCAG AA (≥4.5:1) on the paper background —
+  `tests/test_homepage_content.py` computes the ratios and fails the suite if
+  any token regresses.
 - SEO: complete OG / Twitter Card / canonical / hreflang / sitemap / robots
 - GEO (Generative Engine Optimization): `llms.txt`, enriched JSON-LD `@graph`
-  (Person · Organization · WebSite · ProfilePage · FAQPage · 3×Book),
+  (Person · Organization · WebSite · ProfilePage · FAQPage · 3×Book · 6×Course),
   permissive AI crawler policy
 
 ## Design system
 
-The visual system is ported from [dropleap.cn](https://dropleap.cn/) (brand blue
-`#3370ff`, 1200px container, 104px section rhythm, 800-weight tight-tracked
-headings, 14/20px radii, three-layer soft shadows, dashed dividers, a single dark
-gradient CTA block, two breakpoints at 1024px and 768px).
+The visual language is **「纸上讲堂」(paper & serif)**: a single warm paper
+background (`#f6f3ec`), Songti Black serif display headings (system font stack,
+no webfont downloads), a deep ink-blue accent (`#1f4fc2`), and hairline
+dividers instead of section colour alternation. 1200px container, two
+breakpoints (1024px / 768px), minimal interaction (no carousels, parallax, or
+entry animations).
 
-**This stays a personal homepage.** The corporate site is a style reference and a
-source of business evidence (two first-person case cards live in the
-"what I'm working on" section; the two SkillHub skills have their own section),
-not a template: sections are ordered personal-first, copy is first-person, and
-everything beyond that one section links out to dropleap.cn.
+**This stays a personal homepage, and deliberately looks different from
+[dropleap.cn](https://dropleap.cn/)** (light-blue marketing style): the company
+site is the product perspective and the source of business evidence — the
+delivery section points at its live cases — not a style template. Copy is
+first-person; selling details (full course list, prices, signup) stay on
+dropleap.cn/training.
 
-Text-bearing colours are one step darker than dropleap.cn's own palette while
-keeping the hue: as shipped, `#77809c` on white is 3.92:1 and white on `#3370ff`
-is 4.28:1, both below AA. The full system — tokens with measured ratios,
-information architecture, bilingual contract, asset and brand rules — is
-specified in `docs/design.md`.
+The full system — tokens with measured ratios, information architecture,
+bilingual contract, asset and brand rules — is specified in `docs/design.md`.
 
 ## Local Development
 
@@ -50,7 +50,7 @@ python3 -m http.server 8000
 
 ```
 .
-├── index.html               # Page content + meta + JSON-LD (9 sections)
+├── index.html               # Page content + meta + JSON-LD (7 sections)
 ├── css/style.css            # Design tokens + all component styles
 ├── js/main.js               # i18n, nav highlight, mobile menu, QR modal
 ├── og-cover.jpg             # 1200x630 social preview
@@ -62,11 +62,12 @@ python3 -m http.server 8000
 ├── .editorconfig
 ├── .gitignore
 ├── assets/
-│   ├── hero/                # Hero photograph (Shi Ke on stage)
+│   ├── hero/                # Hero photograph (in-class teaching shot)
+│   ├── training/            # Classroom photos (Suzhou FDE salon)
 │   ├── cases/               # Client case photographs
 │   ├── books/               # Book covers
-│   ├── logos/               # Brand logo wall + venture marks
-│   └── wechat/              # WeChat QR code
+│   ├── logos/               # Brand logo wall
+│   └── wechat/              # Personal WeChat QR code
 ├── tests/                   # Contract test suite (stdlib unittest)
 ├── docs/design.md           # Design system & content rules (end state)
 ├── .lighthouserc.json       # Lighthouse CI thresholds
@@ -103,8 +104,8 @@ list of retired claims that must never reappear.
 ## Notes
 
 - To refresh the social preview: edit `og-cover.svg`, render it with headless
-  Chrome, then convert to JPEG (a JPEG keeps this gradient-plus-text image
-  around 88KB, versus ~470KB as a PNG):
+  Chrome, then convert to JPEG (a JPEG keeps this paper-plus-text image around
+  75KB, versus several hundred KB as a PNG):
   ```sh
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
     --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
@@ -121,10 +122,12 @@ list of retired claims that must never reappear.
   permanently — the suite asserts this never happens.
 - The JSON-LD `@graph` and `llms.txt` are the main GEO levers — keep them in
   sync with the visible page content when career updates land. The suite
-  cross-checks book titles, URLs, case figures and the three `Last updated` /
-  `dateModified` / `lastmod` dates against each other.
+  cross-checks book titles, URLs, course facts, case figures and the three
+  `Last updated` / `dateModified` / `lastmod` dates against each other.
 - Every `section[id]` needs a unique id, and each nav link must point at one, or
   the active-section highlight silently stops working.
+- The stylesheet href carries a cache-busting version parameter
+  (`css/style.css?v=20261129`); bump it whenever the design system changes.
 
 ## License
 

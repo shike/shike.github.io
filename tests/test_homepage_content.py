@@ -364,9 +364,9 @@ class BilingualTests(unittest.TestCase):
 
 class DesignSystemTests(unittest.TestCase):
     REQUIRED_TOKENS = [
-        "blue", "blue-text", "blue-strong", "blue-soft", "blue-line", "blue-light",
+        "blue", "blue-text", "blue-strong", "blue-soft", "blue-line",
         "ink", "body", "mut", "faint", "line", "soft", "dark", "white",
-        "r", "r-l", "sh-1", "sh-2", "sh-3", "font", "max-width", "gutter", "sec-pad",
+        "r", "r-l", "sh-3", "font", "max-width", "gutter", "sec-pad",
     ]
 
     TEXT_TOKENS = ["ink", "body", "mut", "faint"]
@@ -390,7 +390,6 @@ class DesignSystemTests(unittest.TestCase):
             (WHITE, TOKENS["blue-text"].strip(), "button label on accent fill"),
             (TOKENS["blue-text"].strip(), TOKENS["blue-soft"].strip(), "accent on chip"),
             (TOKENS["blue-text"].strip(), TINT, "accent on tinted section"),
-            (TOKENS["blue-light"].strip(), TOKENS["dark"].strip(), "accent on dark block"),
             (WHITE, TOKENS["dark"].strip(), "white on dark block"),
         ]
         for fg, bg, label in pairs:
